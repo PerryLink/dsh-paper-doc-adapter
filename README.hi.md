@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-paper-doc-adapter-hero-en-dark.webp">
-  <img src="docs/assets/dsh-paper-doc-adapter-hero-en-light.webp" width="100%" alt="dsh-paper-doc-adapter: बाईं ओर प्लगइन का नाम और मूल्य पंक्तियाँ; दाईं ओर केवल-पढ़ने योग्य पार्स किए प्रश्नपत्र की पंक्ति 1 — प्रश्न क्रमांक और प्रश्न-वाक्य खाली हैं, locator row 1 / questionNo + stem की ओर इशारा करता है, PD-001 दोनों को अपेक्षा के विरुद्ध खाली बताता है, और skipped रजिस्टर में PD-004 के values अकॉन्फ़िगर दिखते हैं, साथ में आठ-नियम पैक">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-hero-en-light.webp" width="100%" alt="dsh-paper-doc-adapter: बाईं ओर प्लगइन का नाम और मूल्य पंक्तियाँ; दाईं ओर केवल-पढ़ने योग्य पार्स किए प्रश्नपत्र की पंक्ति 1 — प्रश्न क्रमांक और प्रश्न-वाक्य खाली हैं, locator row 1 / questionNo + stem की ओर इशारा करता है, PD-001 दोनों को अपेक्षा के विरुद्ध खाली बताता है, और skipped रजिस्टर में PD-004 के values अकॉन्फ़िगर दिखते हैं, साथ में आठ-नियम पैक">
 </picture>
 
 # dsh-paper-doc-adapter
@@ -43,11 +43,11 @@ dsh plugin --profile <name> add dsh-paper-doc-adapter
 किसके लिए: परीक्षा, प्रश्न-निर्माण और मूल्यांकन प्रशासन — कमांड लाइन की जानकारी ज़रूरी नहीं। आप क्या देते हैं: वही मूल सामग्री जिस पर यह जाँच चलती है (कोई तालिका, रजिस्टर या दस्तावेज़); Excel को पहले JSON/YAML में बदला जा सकता है, चैट में भी अगर प्लेटफ़ॉर्म सहयता दे।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-paper-doc-adapter-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-paper-doc-adapter-flow-v5-light.svg" width="100%" alt="dsh-paper-doc-adapter संरचना: बाईं ओर सामग्री पक्ष (JSON/YAML → parseTable, शीर्षक और हर प्रश्न की एक पंक्ति), दाईं ओर नियम पक्ष (loadRulesetFile सत्यापन), बीच में आठ नियम दो-पक्षीय सीमा पर मिलते हैं; PD-004 डैशदार है क्योंकि values खाली है और skipped में जाता है; नीचे issues और skipped रजिस्टर अलग होते हैं">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-flow-v5-light.svg" width="100%" alt="dsh-paper-doc-adapter संरचना: बाईं ओर सामग्री पक्ष (JSON/YAML → parseTable, शीर्षक और हर प्रश्न की एक पंक्ति), दाईं ओर नियम पक्ष (loadRulesetFile सत्यापन), बीच में आठ नियम दो-पक्षीय सीमा पर मिलते हैं; PD-004 डैशदार है क्योंकि values खाली है और skipped में जाता है; नीचे issues और skipped रजिस्टर अलग होते हैं">
 </picture>
 
-![dsh-paper-doc-adapter का असली टर्मिनल रन](docs/assets/dsh-paper-doc-adapter-demo.gif)
+![dsh-paper-doc-adapter का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 

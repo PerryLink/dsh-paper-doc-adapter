@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-paper-doc-adapter-hero-en-dark.webp">
-  <img src="docs/assets/dsh-paper-doc-adapter-hero-en-light.webp" width="100%" alt="dsh-paper-doc-adapter: the plugin name and value lines on the left; on the right, row 1 of a read-only parsed paper — the question number and stem are empty, a locator points at row 1 / questionNo + stem, PD-001 reports both empty against the expectation, and the skipped register shows PD-004 with values not configured beside the eight-rule pack">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-hero-en-light.webp" width="100%" alt="dsh-paper-doc-adapter: the plugin name and value lines on the left; on the right, row 1 of a read-only parsed paper — the question number and stem are empty, a locator points at row 1 / questionNo + stem, PD-001 reports both empty against the expectation, and the skipped register shows PD-004 with values not configured beside the eight-rule pack">
 </picture>
 
 # dsh-paper-doc-adapter
@@ -45,11 +45,11 @@ dsh plugin --profile <name> add dsh-paper-doc-adapter
 Who it is for: exam, question-setting and marking administrators — no command line required. What you give it: the source material the check works on (a table, register or document); Excel can be converted to JSON/YAML first, in chat if the platform supports it.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-paper-doc-adapter-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-paper-doc-adapter-flow-v5-light.svg" width="100%" alt="dsh-paper-doc-adapter structure: the material side (JSON/YAML → parseTable, header plus one row per question) on the left, the rule side (loadRulesetFile validation) on the right, and eight rules meeting on a two-sided boundary; PD-004 is dashed because values is empty and falls into skipped; at the bottom the issues and skipped registers split">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-flow-v5-light.svg" width="100%" alt="dsh-paper-doc-adapter structure: the material side (JSON/YAML → parseTable, header plus one row per question) on the left, the rule side (loadRulesetFile validation) on the right, and eight rules meeting on a two-sided boundary; PD-004 is dashed because values is empty and falls into skipped; at the bottom the issues and skipped registers split">
 </picture>
 
-![dsh-paper-doc-adapter: real terminal run](docs/assets/dsh-paper-doc-adapter-demo.gif)
+![dsh-paper-doc-adapter: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 

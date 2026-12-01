@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-paper-doc-adapter-hero-en-dark.webp">
-  <img src="docs/assets/dsh-paper-doc-adapter-hero-en-light.webp" width="100%" alt="dsh-paper-doc-adapter: o nome e as frases de valor à esquerda; à direita, a linha 1 de uma prova parseada somente leitura — o número e o enunciado estão vazios, um localizador aponta para row 1 / questionNo + stem, o PD-001 informa ambos vazios diante do esperado, e o registro skipped mostra PD-004 com values não configurado ao lado do pacote de oito regras">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-hero-en-light.webp" width="100%" alt="dsh-paper-doc-adapter: o nome e as frases de valor à esquerda; à direita, a linha 1 de uma prova parseada somente leitura — o número e o enunciado estão vazios, um localizador aponta para row 1 / questionNo + stem, o PD-001 informa ambos vazios diante do esperado, e o registro skipped mostra PD-004 com values não configurado ao lado do pacote de oito regras">
 </picture>
 
 # dsh-paper-doc-adapter
@@ -43,11 +43,11 @@ O `dsh-paper-doc-adapter` lê uma prova parseada — o cabeçalho da prova mais 
 Para quem é: coordenação pedagógica, de elaboração de provas e de correção — sem precisar de linha de comando. O que você entrega: o material de origem sobre o qual a verificação trabalha (uma tabela, um registro ou um documento); o Excel pode ser convertido antes para JSON/YAML, inclusive no chat se a plataforma permitir.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-paper-doc-adapter-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-paper-doc-adapter-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-paper-doc-adapter: o lado do material (JSON/YAML → parseTable, cabeçalho mais uma linha por questão) à esquerda, o lado das regras (validação com loadRulesetFile) à direita, e oito regras se encontram numa fronteira de dois lados; PD-004 fica tracejado porque values está vazio e cai em skipped; embaixo os registros de issues e skipped se separam">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-paper-doc-adapter: o lado do material (JSON/YAML → parseTable, cabeçalho mais uma linha por questão) à esquerda, o lado das regras (validação com loadRulesetFile) à direita, e oito regras se encontram numa fronteira de dois lados; PD-004 fica tracejado porque values está vazio e cai em skipped; embaixo os registros de issues e skipped se separam">
 </picture>
 
-![dsh-paper-doc-adapter: execução real de terminal](docs/assets/dsh-paper-doc-adapter-demo.gif)
+![dsh-paper-doc-adapter: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-demo.gif)
 
 *Repetição animada de uma execução real registrada neste repositório.*
 

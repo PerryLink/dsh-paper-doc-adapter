@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-paper-doc-adapter-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-paper-doc-adapter-hero-zh-light.webp" width="100%" alt="dsh-paper-doc-adapter 配图：左侧是插件名与价值句；右侧是一份只读试卷解析材料的第 1 行——题号与题干为空，locator 指向 row 1 / questionNo + stem，PD-001 报出「都为空」并写明期望，旁侧是 skipped 1（PD-004 values 未配置）与 8 条规则">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-hero-zh-light.webp" width="100%" alt="dsh-paper-doc-adapter 配图：左侧是插件名与价值句；右侧是一份只读试卷解析材料的第 1 行——题号与题干为空，locator 指向 row 1 / questionNo + stem，PD-001 报出「都为空」并写明期望，旁侧是 skipped 1（PD-004 values 未配置）与 8 条规则">
 </picture>
 
 # dsh-paper-doc-adapter
@@ -40,7 +40,7 @@ dsh plugin --profile <name> add dsh-paper-doc-adapter
 
 ## 它是什么
 
-![dsh-paper-doc-adapter 真实终端运行](docs/assets/dsh-paper-doc-adapter-demo.gif)
+![dsh-paper-doc-adapter 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 
@@ -49,8 +49,8 @@ dsh plugin --profile <name> add dsh-paper-doc-adapter
 给谁用：教研、命题与阅卷管理，不用懂命令行。你交什么：这项核对用到的原始材料（表格、清单或文书）；Excel 可先转成 JSON/YAML，对话里也能代转。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-paper-doc-adapter-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-paper-doc-adapter-flow-v5-light.svg" width="100%" alt="dsh-paper-doc-adapter 结构图：左侧材料侧（JSON/YAML → parseTable，表头 + 每题一行），右侧规则侧（loadRulesetFile 校验），中间 8 条规则在边界上做双侧合取；PD-004 因 values 未配置而虚化进入 skipped；底部是 issues（locator.row / column）与 skipped（逐条原因）双出口">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-flow-v5-light.svg" width="100%" alt="dsh-paper-doc-adapter 结构图：左侧材料侧（JSON/YAML → parseTable，表头 + 每题一行），右侧规则侧（loadRulesetFile 校验），中间 8 条规则在边界上做双侧合取；PD-004 因 values 未配置而虚化进入 skipped；底部是 issues（locator.row / column）与 skipped（逐条原因）双出口">
 </picture>
 
 ## 三步上手
