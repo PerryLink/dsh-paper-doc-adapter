@@ -11,8 +11,6 @@
 
 Una comprobación local para administración docente y de exámenes: le entregas un examen parseado (cabecera más una fila por pregunta), ocho reglas verifican la coherencia estructural del resultado y la salida es una lista señalable; el material nunca se modifica y no se emite ningún veredicto.
 
-Última verificación: DeepSeek Harness.
-
 Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
