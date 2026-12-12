@@ -16,7 +16,7 @@ import { countPerGroup, numberCheck, sequenceCheck, sumCheck, sumToConstant, uni
 import { capabilityIndex, controlLimits, derivedDays, sharedTerms } from './rows-quality.ts'
 import { conditionalPresence, containsAny, headerEnum, headerPresence, highRiskEvidence, lengthCheck, minLength, textContains } from './rows-text.ts'
 import { monotonicSequence, prefixOf, referenceVersion, sameVersionWithinGroup } from './rows-structure.ts'
-import { enumCheck, patternCheck, presence, presenceAny } from './rows-presence.ts'
+import { enumCheck, patternCheck, presence, presenceAll, presenceAny } from './rows-presence.ts'
 import type { Issue, Report, Severity } from './report.ts'
 import type { Ruleset } from './rules.ts'
 import type { CheckContext } from './rows-helpers.ts'
@@ -30,6 +30,8 @@ export function runOneCheck(ctx: CheckContext): void {
       return presence(ctx)
     case 'presenceAny':
       return presenceAny(ctx)
+    case 'presenceAll':
+      return presenceAll(ctx)
     case 'enum':
       return enumCheck(ctx)
     case 'pattern':
