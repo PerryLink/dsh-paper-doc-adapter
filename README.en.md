@@ -7,13 +7,13 @@
 
 # dsh-paper-doc-adapter
 
-Current version `0.2.14`.
+Current version `0.2.15`.
 
 **Reports every mismatch in a parsed exam paper — which row, which field, what is off.**
 
 A local check for exam and teaching administrators: hand it one parsed paper (header plus one row per question), eight rules test the result's structural self-consistency, and the output is a list you can point at; the material itself is never modified, and no verdict is pronounced.
 
-Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Last verified on DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
