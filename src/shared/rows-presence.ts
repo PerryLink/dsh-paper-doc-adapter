@@ -67,6 +67,38 @@ export function presenceAny(ctx: CheckContext): void {
   }
 }
 
+/** `presenceAll` — every named field must be filled on every covered row. */
+export function presenceAll(ctx: CheckContext): void {
+  const fields = stringList(ctx.params, 'fields', 'fields')
+  if (fields.length === 0) {
+    ctx.skip('规则库未配置 fields，本条不执行')
+    return
+  }
+  if (!fields.some((field) => columnExists(ctx.input, field))) {
+    ctx.skip(`材料没有 ${fields.join('、')} 中的任何一列，本条不适用`)
+    return
+  }
+  const covered = ctx.input.rows.filter((row) => fields.some((field) => provided(ctx.input, row, field)))
+  if (covered.length === 0) {
+    ctx.skip(`材料没有携带 ${fields.join('、')} 任一列的行，本条不适用`)
+    return
+  }
+  for (const row of covered) {
+    const missing = fields.filter((field) => !filled(valueOf(ctx.input, row, field)))
+    if (missing.length === 0) continue
+    const found =
+      missing.length === fields.length
+        ? `第 ${row.row} 行 ${fields.join('、')} 都为空`
+        : `第 ${row.row} 行 ${missing.join('、')} 为空`
+    ctx.add(
+      locatorOf(row.row, missing[0] as string),
+      found,
+      `${fields.join('、')} 都应填写`,
+      str(ctx.params, 'fix', '补填以上字段；本条只核对是否填写，不判断内容是否恰当'),
+    )
+  }
+}
+
 /** `enum` — the cell must hold one of the configured values. */
 export function enumCheck(ctx: CheckContext): void {
   const field = str(ctx.params, 'field')
@@ -85,7 +117,17 @@ export function enumCheck(ctx: CheckContext): void {
   }
   for (const row of ctx.input.rows) {
     const value = (valueOf(ctx.input, row, field) ?? '').trim()
-    if (value === '') continue
+    if (value === '') {
+      if (ctx.params.requireValue === true) {
+        ctx.add(
+          locatorOf(row.row, field),
+          `第 ${row.row} 行「${field}」为空`,
+          `「${field}」应填写 ${allowed.join(' / ')} 之一`,
+          str(ctx.params, 'fix', '补填该栏；本条只核对是否在册，不判断取值本身是否恰当'),
+        )
+      }
+      continue
+    }
     if (allowed.includes(value)) continue
     ctx.add(
       locatorOf(row.row, field),

@@ -48,6 +48,7 @@ export const ENGINE_PARAMETER_KEYS: readonly string[] = [
   'kind',
   'field',
   'fields',
+  'requireValue',
   'values',
   'pattern',
   'relation',

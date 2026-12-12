@@ -99,7 +99,7 @@ Who it is for: exam, question-setting and marking administrators — no command 
 
 | Rule | What it checks | Severity | Basis kind |
 |---|---|---|---|
-| `PD-001` | the question number and stem are recorded (at least one of the two) | warn | principle |
+| `PD-001` | both the question number and the stem are recorded | warn | principle |
 | `PD-002` | an answer or an explanation is present (at least one) | warn | principle |
 | `PD-003` | the question scores total the paper score | warn | principle |
 | `PD-004` | the question type comes from your vocabulary (off by default) | info | local |
@@ -160,18 +160,18 @@ The examples come from this repo's test fixtures — real output, not an illustr
 }
 ~~~
 
-*Observed from `tests/fixtures/PD-001/PD-001-unsafe.json` and `src/shared/rows.ts` (`presenceAny`)*
+*Observed from `tests/fixtures/PD-001/PD-001-unsafe.json` and `src/shared/rows.ts` (`presenceAll`)*
 
 ### Common questions
 
 | You ask | What it answers |
 |---|---|
-| Both the question number and the stem are blank on a row — does the check say anything? | Yes. `PD-001` reports a row whose `questionNo` and `stem` are both empty, because it asks for at least one of the two. It checks that something is filled, not whether the question is well written or the stem rigorous. |
+| Both the question number and the stem are blank on a row — does the check say anything? | Yes. `PD-001` requires both `questionNo` and `stem`; a row with either one empty is reported. It checks that the fields are filled, not whether the question is well written or the stem rigorous. |
 | A question has its number and stem, but neither an answer nor an explanation. | `PD-002` reports that row: it asks for at least one of `answer` and `explanation`. It does not check whether the answer is correct — that is subject-expert review, and the pack says as much. |
-| The question scores add up to 98 while the header says 100 — is that caught? | Yes. `PD-003` adds the `score` column and compares the total with the `totalScore` the paper header states, allowing the configured tolerance of 0.01; if the header total is not a parseable number it reports itself in `skipped` instead. It only does the addition — whether the marks are distributed sensibly is not judged. |
-| We never listed our own question types. What does the tool do with the question type column? | `PD-004` reports itself in `skipped`, because its `values` list ships empty: naming question types is your institution's convention and the engine hard-codes no list. Once you configure your values, a `questionType` outside them is reported; the rule then checks membership only, and it performs no question-type-specific structure check. |
+| The question scores add up to 98 while the header says 100 — is that caught? | Yes. `PD-003` adds the `score` column and compares the total with the `totalScore` the paper header states, allowing the configured tolerance of 0.01; a blank or non-numeric score is reported per row instead of being dropped, and if the header total is not a parseable number the rule reports itself in `skipped`. It only does the addition — whether the marks are distributed sensibly is not judged. |
+| We never listed our own question types. What does the tool do with the question type column? | `PD-004` reports itself in `skipped`, because its `values` list ships empty: naming question types is your institution's convention and the engine hard-codes no list. Once you configure your values, a `questionType` outside them and a blank question type are both reported; the rule then checks membership only, and it performs no question-type-specific structure check. |
 | The difficulty column holds `1.2` in one row and a non-numeric label in another — what comes back? | `PD-005` reports the value it cannot parse as a number and the value outside the configured `min`/`max` range of 0–1. That range is your institution's convention, not the only scale — 1–5 or a percentage needs `min`/`max` changed or the rule disabled. It checks the range only, never whether the difficulty is appropriate, and it is capped at `info`. |
-| Two questions carry the same yotta identifier. Why is that worse than a blank one? | `PD-006` reports the repeated value, comparing with whitespace ignored, because importing that parse result would silently overwrite an existing question; a blank identifier only keeps that one question out. With no identifier filled anywhere the rule reports itself in `skipped`. It checks presence and uniqueness, and nothing beyond that. |
+| Two questions carry the same yotta identifier. Why is that worse than a blank one? | `PD-006` reports the repeated value, comparing with whitespace ignored, because importing that parse result would silently overwrite an existing question; blank identifiers are also reported per row (with no identifier at all the rule reports itself in `skipped`). It checks presence and uniqueness, and nothing beyond that. |
 
 ## Standards it follows
 
@@ -299,7 +299,7 @@ A local file read plus rule evaluation: no network requests, no model calls, no 
 ## Troubleshooting
 
 - **It did not notice that an answer letter is outside the options.** By design: the plugin treats the paper as a generic table and performs no question-type-specific validation.
-- **`PD-006` reports itself as skipped.** No identifier column is present, so the uniqueness check has nothing to key on. It reports that rather than checking the wrong column.
+- **`PD-006` reports itself as skipped.** No identifier column is present, so the uniqueness check has nothing to key on; when the column exists but individual cells are blank, each blank is reported. It reports that rather than checking the wrong column.
 - **`PD-005` fires on a difficulty of `1.8`.** The default range is `0`–`1`; change `min`/`max` if your bank uses another scale.
 - **`PD-003` fires although the paper adds up.** The header total and the sum of the rows disagree — usually a missing question or a mistyped score.
 - **`PD-004` never runs.** Its vocabulary is empty; fill it with your bank's question types.
