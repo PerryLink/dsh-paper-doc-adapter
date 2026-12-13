@@ -54,13 +54,13 @@ Who it is for: exam, question-setting and marking administrators — no command 
 
 ## Three-step setup
 
-1. **Install** (`0.2.12` is published on npm; this package is built before publishing and the npm package already contains `lib/`):
+1. **Install** (npm release lag: registry latest=0.2.13 (as of 2026-12-14); local version 0.2.19 is published as a GitHub Release, npm channel follow-up pending; this package is built before publishing and the npm package already contains `lib/`):
 
    ```sh
    # npm channel (published releases)
    dsh plugin --profile web add dsh-paper-doc-adapter
    # tarball channel: pnpm pack in this repo, then
-   dsh plugin --profile web add ./dsh-paper-doc-adapter-0.2.12.tgz
+   dsh plugin --profile web add ./dsh-paper-doc-adapter-<version>.tgz
    ```
 
 2. **Minimal config** (the defaults work; swap the rule pack or stop a rule as needed):

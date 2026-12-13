@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Docs: the five-language README install section no longer claims `0.2.12` was published on npm, and the tarball example now uses the `<version>` placeholder instead of the stale `0.2.12` filename. It now states the npm release lag: registry latest=0.2.13 (as of 2026-12-14), local version 0.2.19 published as a GitHub Release, npm channel follow-up pending. No code/API change.
+
 ## [0.2.19] - 2026-12-13
 
 ### Changed

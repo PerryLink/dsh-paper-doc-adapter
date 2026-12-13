@@ -54,13 +54,13 @@ Para quem é: coordenação pedagógica, de elaboração de provas e de correç�
 
 ## Instalação em três passos
 
-1. **Instalar** (`0.2.12` está publicada no npm; o pacote é compilado antes de publicar e o pacote npm já contém `lib/`):
+1. **Instalar** (atraso de publicação no npm: latest do registry=0.2.13 (em 2026-12-14); a versão local 0.2.19 está publicada como GitHub Release, pendente da recuperação do canal npm; o pacote é compilado antes de publicar e o pacote npm já contém `lib/`):
 
    ```sh
    # canal npm (versões publicadas)
    dsh plugin --profile web add dsh-paper-doc-adapter
    # canal tarball: pnpm pack neste repositório e depois
-   dsh plugin --profile web add ./dsh-paper-doc-adapter-0.2.12.tgz
+   dsh plugin --profile web add ./dsh-paper-doc-adapter-<version>.tgz
    ```
 
 2. **Configuração mínima** (os padrões funcionam; troque o pacote de regras ou pare uma regra conforme a necessidade):

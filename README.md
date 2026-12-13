@@ -54,13 +54,13 @@ dsh plugin --profile <name> add dsh-paper-doc-adapter
 
 ## 三步上手
 
-1. **安装**（npm 通道已发布 `0.2.12`；本包发布前需构建，npm 包内已含 `lib/`）：
+1. **安装**（npm 发布滞后：registry latest=0.2.13，截至 2026-12-14；本地版本 0.2.19 已发布 GitHub Release，待 npm 通道恢复后跟进；本包发布前需构建，npm 包内已含 `lib/`）：
 
    ```sh
    # npm 通道（已发布版本）
    dsh plugin --profile web add dsh-paper-doc-adapter
    # tarball 通道：本仓库 pnpm pack 后
-   dsh plugin --profile web add ./dsh-paper-doc-adapter-0.2.12.tgz
+   dsh plugin --profile web add ./dsh-paper-doc-adapter-<version>.tgz
    ```
 
 2. **最小配置**（默认即可用；按需换规则库或停用某条）：

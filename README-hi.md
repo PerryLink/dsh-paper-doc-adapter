@@ -54,13 +54,13 @@ dsh plugin --profile <name> add dsh-paper-doc-adapter
 
 ## तीन चरणों में शुरुआत
 
-1. **इंस्टॉल** (npm पर `0.2.12` प्रकाशित है; पैकेज प्रकाशन से पहले बनाया जाता है और npm पैकेज में `lib/` पहले से है):
+1. **इंस्टॉल** (npm प्रकाशन विलंब: registry latest=0.2.13 (2026-12-14 तक); स्थानीय संस्करण 0.2.19 GitHub Release के रूप में प्रकाशित है, npm चैनल बहाल होने पर आगे बढ़ाया जाएगा; पैकेज प्रकाशन से पहले बनाया जाता है और npm पैकेज में `lib/` पहले से है):
 
    ```sh
    # npm चैनल (प्रकाशित संस्करण)
    dsh plugin --profile web add dsh-paper-doc-adapter
    # tarball चैनल: इस रेपो में pnpm pack के बाद
-   dsh plugin --profile web add ./dsh-paper-doc-adapter-0.2.12.tgz
+   dsh plugin --profile web add ./dsh-paper-doc-adapter-<version>.tgz
    ```
 
 2. **न्यूनतम कॉन्फ़िगरेशन** (डिफ़ॉल्ट चलते हैं; ज़रूरत के अनुसार नियम पैक बदलें या कोई नियम रोकें):
