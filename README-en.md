@@ -7,7 +7,7 @@
 
 # dsh-paper-doc-adapter
 
-Current version `0.2.17`.
+Current version `0.2.18`.
 
 **Reports every mismatch in a parsed exam paper — which row, which field, what is off.**
 
@@ -49,9 +49,9 @@ Who it is for: exam, question-setting and marking administrators — no command 
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-flow-v5-light.svg" width="100%" alt="dsh-paper-doc-adapter structure: the material side (JSON/YAML → parseTable, header plus one row per question) on the left, the rule side (loadRulesetFile validation) on the right, and eight rules meeting on a two-sided boundary; PD-004 is dashed because values is empty and falls into skipped; at the bottom the issues and skipped registers split">
 </picture>
 
-![dsh-paper-doc-adapter: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-demo.gif)
+![dsh-paper-doc-adapter: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 ## Three-step setup
 

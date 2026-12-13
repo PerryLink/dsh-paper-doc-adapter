@@ -47,9 +47,9 @@ Para quem é: coordenação pedagógica, de elaboração de provas e de correç�
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-paper-doc-adapter: o lado do material (JSON/YAML → parseTable, cabeçalho mais uma linha por questão) à esquerda, o lado das regras (validação com loadRulesetFile) à direita, e oito regras se encontram numa fronteira de dois lados; PD-004 fica tracejado porque values está vazio e cai em skipped; embaixo os registros de issues e skipped se separam">
 </picture>
 
-![dsh-paper-doc-adapter: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-demo.gif)
+![dsh-paper-doc-adapter: mockup ilustrativo (saída real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-demo.gif)
 
-*Repetição animada de uma execução real registrada neste repositório.*
+*Mockup ilustrativo: quadros animados renderizados a partir da saída real do comando neste repositório (não é uma captura de tela).*
 
 ## Instalação em três passos
 
@@ -345,7 +345,7 @@ O plugin é **só dados**: `src/model.ts` declara a forma da tabela, o kit compa
 | `rules/citations-baseline.json` | O livro de citações: registra o que hoje não é rastreável e só pode encolher |
 | `tests/` | vitest; cada regra tem um fixture conforme e um infrator |
 
-O `ACCEPTANCE.csv` registra uma execução real de `pnpm test`: 33/33 casos passando e 0 falhas. A captura do teste rápido está em `docs/assets/quickstart.log` e `docs/assets/quickstart.png`.
+O `ACCEPTANCE.csv` registra uma mockup ilustrativo (saída real renderizada) de `pnpm test`: 33/33 casos passando e 0 falhas. A captura do teste rápido está em `docs/assets/quickstart.log` e `docs/assets/quickstart.png`.
 
 As figuras são geradas programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow + SVG escrito à mão): quatro hero WebP (zh/en × claro/escuro) e dois SVG flow-v5, a partir de `samples/quickstart/` e `rules/paper-doc-adapter.yaml`; para repetir: `python scripts/gen-readme-assets.py`.
 

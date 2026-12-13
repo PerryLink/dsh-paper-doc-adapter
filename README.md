@@ -7,7 +7,7 @@
 
 # dsh-paper-doc-adapter
 
-当前版本 `0.2.17`。
+当前版本 `0.2.18`。
 
 **逐条报出试卷解析结果里对不上的地方——哪一行、哪一栏、差什么。**
 
@@ -40,9 +40,9 @@ dsh plugin --profile <name> add dsh-paper-doc-adapter
 
 ## 它是什么
 
-![dsh-paper-doc-adapter 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-demo.gif)
+![dsh-paper-doc-adapter 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 `dsh-paper-doc-adapter` 读取一份试卷解析结果——试卷表头加每道题一行——核对这份解析结果自身的结构自洽：每道题是否填写了题号与题干、是否填写了答案或解析、各题分值合计是否等于表头写的试卷总分、题型取值是否出自你配置的口径、难度系数是否落在你配置的范围内、题目标识是否齐备且唯一、是否标注了知识点、题干栏是否残留模板占位符。它只列出材料内部能逐条指认的差异，不改动原件，也不作出任何定性结论；无法执行的检查会在 `skipped` 里逐条说明原因，而不是静默通过。
 
