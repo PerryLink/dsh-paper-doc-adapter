@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.19] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-paper-doc-adapter-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool result is this plugin's genuine `paper_doc_adapter` output on the shipped `samples/quickstart/input/PD-001-unsafe.json` (ruleset 2026.1; 0 error / 1 warn / 0 info; the one warn finding PD-001 "row 1 questionNo and stem are both empty" with its cited clause; one skipped check PD-004). `capture.json` and `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256. README version lines (zh / en / es / pt / hi) synced to 0.2.19 (the Spanish / Portuguese / Hindi READMEs gain their missing current-version line). Generated banner/flow/demo images stay in docs/assets. No code/API change.
+
 ## [0.2.18] - 2026-12-13
 
 ### Changed

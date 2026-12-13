@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-hero-en-light.webp" width="100%" alt="dsh-paper-doc-adapter: बाईं ओर प्लगइन का नाम और मूल्य पंक्तियाँ; दाईं ओर केवल-पढ़ने योग्य पार्स किए प्रश्नपत्र की पंक्ति 1 — प्रश्न क्रमांक और प्रश्न-वाक्य खाली हैं, locator row 1 / questionNo + stem की ओर इशारा करता है, PD-001 दोनों को अपेक्षा के विरुद्ध खाली बताता है, और skipped रजिस्टर में PD-004 के values अकॉन्फ़िगर दिखते हैं, साथ में आठ-नियम पैक">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-tool-card-2026-12-13.png" width="100%" alt="dsh-paper-doc-adapter का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में paper_doc_adapter कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल की वास्तविक आउटपुट रिपोर्ट">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>paper_doc_adapter</code> टूल-परिणाम का Web UI रेंडर — इनपुट में नमूना पेपर-पार्सिंग परिणाम (इनलाइन JSON) और आउटपुट में टूल द्वारा वास्तविक रूप से लौटाई गई Markdown जाँच रिपोर्ट: नियम-सेट 2026.1, आँकड़े "त्रुटि 0 · चेतावनी 1 · संदर्भ 0", एक चेतावनी PD-001 ("पंक्ति 1 में questionNo और stem दोनों खाली हैं"), और एक नहीं चली जाँच (PD-004, नियम-पैक में questionType का मान-क्षेत्र कॉन्फ़िगर नहीं है)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-paper-doc-adapter
+
+वर्तमान संस्करण `0.2.19`।
 
 **पार्स किए गए प्रश्नपत्र की हर असंगति बताता है — कौन-सी पंक्ति, कौन-सा फ़ील्ड, क्या गलत है।**
 
@@ -346,6 +347,8 @@ pnpm pack            # प्रकाशित tarball
 | `tests/` | vitest; हर नियम के लिए एक अनुरूप और एक उल्लंघनकारी fixture |
 
 `ACCEPTANCE.csv` `pnpm test` का एक वास्तविक रन दर्ज करता है: 33/33 केस पास, 0 विफल। तेज़ परीक्षण का कैप्चर `docs/assets/quickstart.log` और `docs/assets/quickstart.png` में है।
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-paper-doc-adapter-tool-card-2026-12-13.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 चित्र [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से प्रोग्रामेटिक रूप से बनते हैं (Pillow + हस्तलिखित SVG): चार hero WebP (zh/en × हल्का/गहरा) और दो flow-v5 SVG, जो `samples/quickstart/` और `rules/paper-doc-adapter.yaml` से लिए गए हैं; दोबारा चलाएँ: `python scripts/gen-readme-assets.py`.
 

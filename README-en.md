@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-hero-en-light.webp" width="100%" alt="dsh-paper-doc-adapter: the plugin name and value lines on the left; on the right, row 1 of a read-only parsed paper — the question number and stem are empty, a locator points at row 1 / questionNo + stem, PD-001 reports both empty against the expectation, and the skipped register shows PD-004 with values not configured beside the eight-rule pack">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-tool-card-2026-12-13.png" width="100%" alt="dsh-paper-doc-adapter real tool-result card: the paper_doc_adapter call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output report">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>paper_doc_adapter</code> tool result — the sample paper-parsing result (inline JSON) as input and the tool's genuine Markdown check report as output: ruleset 2026.1, statistics "error 0 · warn 1 · info 0", one warn finding PD-001 ("row 1 questionNo and stem are both empty"), plus one skipped check (PD-004, the rule pack has no configured questionType value domain). The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-paper-doc-adapter
 
-Current version `0.2.18`.
+Current version `0.2.19`.
 
 **Reports every mismatch in a parsed exam paper — which row, which field, what is off.**
 
@@ -348,6 +347,8 @@ The plugin is **data-only**: `src/model.ts` declares the table shape, the shared
 | `tests/` | vitest; every rule has a paired compliant/violating fixture |
 
 `ACCEPTANCE.csv` records one real run of `pnpm test`: 33/33 cases passing, 0 failing cases. The quickstart capture lives in `docs/assets/quickstart.log` and `docs/assets/quickstart.png`.
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-paper-doc-adapter-tool-card-2026-12-13.png`: the tool's genuine output on the shipped `samples/quickstart` sample was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links.
 
 The figures are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow + hand-written SVG): four hero WebP files (zh/en × light/dark) and two flow-v5 SVGs, built from `samples/quickstart/` and `rules/paper-doc-adapter.yaml`; re-run with `python scripts/gen-readme-assets.py`.
 

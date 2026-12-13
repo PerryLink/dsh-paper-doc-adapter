@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-hero-zh-light.webp" width="100%" alt="dsh-paper-doc-adapter 配图：左侧是插件名与价值句；右侧是一份只读试卷解析材料的第 1 行——题号与题干为空，locator 指向 row 1 / questionNo + stem，PD-001 报出「都为空」并写明期望，旁侧是 skipped 1（PD-004 values 未配置）与 8 条规则">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-paper-doc-adapter/main/docs/assets/dsh-paper-doc-adapter-tool-card-2026-12-13.png" width="100%" alt="dsh-paper-doc-adapter 真实工具结果卡片：DeepSeek Harness Web UI 中 paper_doc_adapter 工具调用展开后的输入参数与真实输出报告">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>paper_doc_adapter</code> 工具结果的真实渲染——输入为样例试卷解析结果（内联 JSON），输出为工具真实返回的 Markdown 核对报告：规则集 2026.1、统计「错误 0 · 提示 1 · 参考 0」，warn 1 条为 PD-001「第 1 行 questionNo、stem 都为空」，另有 1 条检查未执行（PD-004，规则库未配置 questionType 的取值口径）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-paper-doc-adapter
 
-当前版本 `0.2.18`。
+当前版本 `0.2.19`。
 
 **逐条报出试卷解析结果里对不上的地方——哪一行、哪一栏、差什么。**
 
@@ -348,6 +347,8 @@ pnpm pack            # 发布 tarball
 | `tests/` | vitest；每条规则一对合规/违例夹具 |
 
 `ACCEPTANCE.csv` 记录了 `pnpm test` 的一次真实运行：33/33 用例通过、0 个失败用例。快速试跑记录见 `docs/assets/quickstart.log` 与 `docs/assets/quickstart.png`。
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-paper-doc-adapter-tool-card-2026-12-13.png`：工具在 `samples/quickstart` 自带样例上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Pillow + 手写 SVG）：4 张 hero WebP（zh/en × 深浅）与 2 张 flow-v5 SVG，数据取自 `samples/quickstart/` 与 `rules/paper-doc-adapter.yaml`；复跑：`python scripts/gen-readme-assets.py`。
 

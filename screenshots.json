@@ -12,5 +12,37 @@
     "alt": "Animated dsh-paper-doc-adapter terminal session",
     "caption": "Illustrative mockup: The same run, assembled line by line.",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-paper-doc-adapter-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-paper-doc-adapter real tool-result card: the paper_doc_adapter call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output report",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the paper_doc_adapter tool result from a fixture session built with the plugin's real output on the shipped synthetic paper-parsing material — ruleset 2026.1, 0 error / 1 warn / 0 info, the single warn PD-001 (\"row 1 questionNo and stem are both empty\") with its cited clause, and one skipped check PD-004, as the tool's genuine Markdown report. Not a mockup.",
+    "real": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T13:07:26.399Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-n/toolview-paper-doc-20261213/session.v4.jsonl",
+    "session_id": "toolview-paper-doc-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-n/scripts/capture-real-n.mjs <token-url-file> fixtures-n/plan-paper-doc.json",
+    "selectors": {
+      "tool_card": "[data-tool=\"paper_doc_adapter\"]",
+      "card_state_ok": "[data-tool=\"paper_doc_adapter\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity=\"tools\"]",
+      "expand_card": "[data-tool=\"paper_doc_adapter\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares 1 real tool call (paper_doc_adapter on the shipped samples/quickstart/input/PD-001-unsafe.json material); the capture expands the single [data-tool=\"paper_doc_adapter\"] card",
+      "card data-state == \"ok\" (data-variant \"others\")",
+      "card innerText contains \"paper_doc_adapter\" and the real Markdown report heading \"# dsh-paper-doc-adapter 检查结果\"",
+      "output section is the tool's real render() Markdown report: \"统计：错误 0 · 提示 1 · 参考 0\"",
+      "output contains the real warning finding \"PD-001\" — \"第 1 行 questionNo、stem 都为空\" — with its cited clause and suggested check",
+      "output contains the real skipped check \"PD-004\" (the rule pack has no configured questionType value domain)",
+      "the final assistant summary states the real quickstart numbers: ruleset 2026.1, 1 warn (PD-001), 0 error, 1 skipped (PD-004)",
+      "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+    ],
+    "image_sha256": "f0a02ac7fe7a03e6bfd5dab42e4d70b7a9811ad71f7991eebb5a71717faac590",
+    "image_bytes": 156180
   }
 ]
