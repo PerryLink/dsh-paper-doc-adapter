@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises'
+import { readFile, stat } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { dirname, isAbsolute, resolve } from 'node:path'
 import type { Context } from '@deepseek-ai/cordis'
@@ -52,14 +52,20 @@ export function resolvePackageFile(relative: string): string {
 }
 
 /** Read material from a file path or use the inline text as-is. */
-async function readMaterial(file: string | undefined, material: string | undefined, signal: AbortSignal): Promise<{ text: string; target: string }> {
+export async function readMaterial(file: string | undefined, material: string | undefined, signal: AbortSignal, maxBytes = 20 * 1024 * 1024): Promise<{ text: string; target: string }> {
   if (file !== undefined && file.trim() !== '') {
     const path = resolve(file)
     signal.throwIfAborted()
+    const info = await stat(path)
+    if (info.size > maxBytes) throw new MaterialError(`材料文件过大：${info.size} 字节，上限 ${maxBytes} 字节`)
     const text = await readFile(path, { encoding: 'utf8', signal })
     return { text, target: path }
   }
-  if (material !== undefined && material.trim() !== '') return { text: material, target: '(内联材料)' }
+  if (material !== undefined && material.trim() !== '') {
+    const bytes = Buffer.byteLength(material, 'utf8')
+    if (bytes > maxBytes) throw new MaterialError(`内联材料过大：${bytes} 字节，上限 ${maxBytes} 字节`)
+    return { text: material, target: '(内联材料)' }
+  }
   throw new MaterialError('必须提供 file 或 material 之一')
 }
 
@@ -121,8 +127,8 @@ export function apply(ctx: Context, config: ConfigShape): () => void {
       async execute(args, exec) {
         const relative = args.rulesFile !== undefined && args.rulesFile.trim() !== '' ? args.rulesFile : config.rulesFile
         const [material, ruleset] = await Promise.all([
-          readMaterial(args.file, args.material, exec.signal),
-          loadRulesetFile(resolvePackageFile(relative)),
+          readMaterial(args.file, args.material, exec.signal, config.maxBytes),
+          loadRulesetFile(resolvePackageFile(relative), config.maxBytes),
         ])
         exec.signal.throwIfAborted()
         const input = parseMaterial(material.text, material.target)

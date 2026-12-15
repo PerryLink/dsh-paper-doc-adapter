@@ -7,7 +7,7 @@
  */
 
 import { canonicalJson } from './shared/report.ts'
-import { DISCLAIMER } from './shared/wording.ts'
+import { DISCLAIMER, findForbiddenWording } from './shared/wording.ts'
 import type { Issue, Report, Severity } from './shared/report.ts'
 
 const SEVERITY_ORDER: readonly Severity[] = ['error', 'warn', 'info']
@@ -84,6 +84,11 @@ export function buildView(report: Report): ReportView {
   lines.push('---')
   lines.push('')
   lines.push(DISCLAIMER)
+
+  // Guard renderer-owned wording only: material text (target, found/expected,
+  // skipped reasons and warnings) may legitimately quote adjudicating words.
+  const forbidden = findForbiddenWording(`# ${report.plugin} 检查结果\n## 差异明细\n## 未执行的检查\n---\n${DISCLAIMER}`)
+  if (forbidden.length > 0) throw new Error(`buildView: forbidden adjudicating wording in renderer text: ${forbidden.join(', ')}`)
 
   return {
     plugin: report.plugin,

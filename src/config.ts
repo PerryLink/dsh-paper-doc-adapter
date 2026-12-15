@@ -16,6 +16,8 @@ export interface Config {
   skipNotes: string
   /** Tool timeout budget in milliseconds. */
   timeoutMs: number
+  /** Maximum bytes read for a material or rule file. */
+  maxBytes: number
 }
 
 export const Config: Schema<Config> = Schema.object({
@@ -34,4 +36,7 @@ export const Config: Schema<Config> = Schema.object({
   timeoutMs: Schema.number()
     .default(120000)
     .description('工具协作式超时预算（毫秒）。'),
+  maxBytes: Schema.number()
+    .default(20 * 1024 * 1024)
+    .description('材料文件与规则文件的最大字节数，超过即拒绝读取。'),
 })

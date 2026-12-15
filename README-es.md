@@ -206,7 +206,7 @@ Las claves más usadas:
 | `disabledRules` | string[] | `[]` | Ids de regla a detener; cada una aparece en `skipped` |
 | `onlyRules` | string[] | `[]` | Ejecutar solo estos ids; vacío ejecuta todas |
 | `skipNotes` | string | `""` | Nota añadida a cada motivo de `skipped` |
-| `timeoutMs` | number | `120000` | Presupuesto de tiempo de espera cooperativo |
+| `maxBytes` | number | `20971520` | Límite de bytes para archivos de material y reglas |
 
 <details>
 <summary>Parámetros por regla (4 grupos)</summary>
@@ -290,7 +290,7 @@ Una lectura local de archivo más la evaluación de reglas: sin peticiones de re
 
 | Superficie | Estado |
 |---|---|
-| Harness | Rango de pares `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0`, medido para aceptar tanto `0.2.0-rc.2` como `0.2.1-rc.2`. `engines.dsh` se declara como `>=0.2.1-0 <0.3.0` y lo aplica el host desde 0.2.1 |
+| Harness | Rango de pares `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0`, medido para aceptar tanto `0.2.0-rc.2` como `0.2.1-rc.2`. `engines.dsh` se declara como `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` y lo aplica el host desde 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | Todas (ESM puro; sin código nativo, sin red, sin llamada al modelo) |
 | Modo de herramienta | Funciona en `native` y `ptc`; para un directorio completo usa `ptc` |
