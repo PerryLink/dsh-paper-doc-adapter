@@ -6,7 +6,7 @@
 
 # dsh-paper-doc-adapter
 
-Versão atual `0.2.19`.
+Versão atual `0.2.20`.
 
 **Reporta cada divergência de uma prova já parseada: qual linha, qual campo, o que está errado.**
 
@@ -54,7 +54,7 @@ Para quem é: coordenação pedagógica, de elaboração de provas e de correç�
 
 ## Instalação em três passos
 
-1. **Instalar** (atraso de publicação no npm: latest do registry=0.2.13 (em 2026-12-14); a versão local 0.2.19 está publicada como GitHub Release, pendente da recuperação do canal npm; o pacote é compilado antes de publicar e o pacote npm já contém `lib/`):
+1. **Instalar** (atraso de publicação no npm: latest do registry=0.2.13 (em 2026-12-14); a versão local 0.2.20 está publicada como GitHub Release, pendente da recuperação do canal npm; o pacote é compilado antes de publicar e o pacote npm já contém `lib/`):
 
    ```sh
    # canal npm (versões publicadas)
