@@ -6,18 +6,18 @@
 
 # dsh-paper-doc-adapter
 
-当前版本 `0.2.20`。
+当前版本 `0.2.21`。
 
 **逐条报出试卷解析结果里对不上的地方——哪一行、哪一栏、差什么。**
 
 面向教研、命题与阅卷管理的一份本地核对：把试卷解析结果（表头 + 每题一行）交给它，8 条规则核对结构自洽，输出可逐条指认的差异清单；不改原件，也不作出定性结论。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-paper-doc-adapter?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-paper-doc-adapter)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-paper-doc-adapter/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-paper-doc-adapter/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#兼容性)
@@ -54,7 +54,7 @@ dsh plugin --profile <name> add dsh-paper-doc-adapter
 
 ## 三步上手
 
-1. **安装**（npm 发布滞后：registry latest=0.2.13，截至 2026-12-14；本地版本 0.2.20 已发布 GitHub Release，待 npm 通道恢复后跟进；本包发布前需构建，npm 包内已含 `lib/`）：
+1. **安装**（npm 发布滞后：registry latest=0.2.13，截至 2026-12-14；本地版本 0.2.21 已发布 GitHub Release，待 npm 通道恢复后跟进；本包发布前需构建，npm 包内已含 `lib/`）：
 
    ```sh
    # npm 通道（已发布版本）
