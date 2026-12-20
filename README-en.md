@@ -6,7 +6,7 @@
 
 # dsh-paper-doc-adapter
 
-Current version `0.2.21`.
+Current version `0.2.22`.
 
 **Reports every mismatch in a parsed exam paper — which row, which field, what is off.**
 
@@ -54,7 +54,7 @@ Who it is for: exam, question-setting and marking administrators — no command 
 
 ## Three-step setup
 
-1. **Install** (npm release lag: registry latest=0.2.13 (as of 2026-12-14); local version 0.2.21 is published as a GitHub Release, npm channel follow-up pending; this package is built before publishing and the npm package already contains `lib/`):
+1. **Install** (npm release lag: registry latest=0.2.13 (as of 2026-12-14); local version 0.2.22 is published as a GitHub Release, npm channel follow-up pending; this package is built before publishing and the npm package already contains `lib/`):
 
    ```sh
    # npm channel (published releases)
