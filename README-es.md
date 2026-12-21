@@ -6,7 +6,7 @@
 
 # dsh-paper-doc-adapter
 
-Versión actual `0.2.22`.
+Versión actual `0.2.23`.
 
 **Reporta cada desajuste de un examen ya parseado: qué fila, qué campo, qué falla.**
 
@@ -54,7 +54,7 @@ Para quién es: administración docente, de elaboración de exámenes y de calif
 
 ## Instalación en tres pasos
 
-1. **Instalar** (retraso de publicación en npm: latest del registry=0.2.13 (a 2026-12-14); la versión local 0.2.22 está publicada como GitHub Release, pendiente de la recuperación del canal npm; el paquete se compila antes de publicarse y el paquete npm ya incluye `lib/`):
+1. **Instalar** (retraso de publicación en npm: latest del registry=0.2.13 (a 2026-12-14); la versión local 0.2.23 está publicada como GitHub Release, pendiente de la recuperación del canal npm; el paquete se compila antes de publicarse y el paquete npm ya incluye `lib/`):
 
    ```sh
    # canal npm (versiones publicadas)
