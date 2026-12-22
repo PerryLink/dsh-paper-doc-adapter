@@ -1,6 +1,6 @@
 {
   "name": "dsh-paper-doc-adapter",
-  "version": "0.2.23",
+  "version": "0.2.24",
   "description": "面向教研、命题与阅卷管理的 DeepSeek Harness 纯本地核查插件：依据规则库核对试卷解析结果的题号题干齐备性、答案解析、分值合计与总分自洽、题型口径、难度区间、题目标识唯一性及占位符残留，输出逐行差异清单。",
   "type": "module",
   "main": "lib/index.mjs",
