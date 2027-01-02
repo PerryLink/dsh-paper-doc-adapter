@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Paper document check",
-    "description": "Reports every mismatch in a parsed exam paper — which row, which field, what is off."
+    "description": "Reports every mismatch in a parsed exam paper — which row, which field, what is off.",
+    "detail": "docs/MARKET-en.md"
   }
 }
